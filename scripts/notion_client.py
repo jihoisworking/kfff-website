@@ -15,7 +15,7 @@ import time
 import urllib.request
 import urllib.error
 
-NOTION_VERSION = "2022-06-28"
+NOTION_VERSION = "2026-03-11"
 NOTION_TOKEN = os.environ.get("NOTION_TOKEN", "").strip()
 API_BASE = "https://api.notion.com/v1"
 
@@ -39,8 +39,9 @@ def _request(method, path, payload=None):
         raise RuntimeError(f"Notion API 오류 {e.code}: {body}") from e
 
 
-def query_database(database_id, filter_=None, sorts=None):
-    """데이터베이스의 모든 행(페이지)을 페이지네이션 처리하여 반환."""
+def query_database(data_source_id, filter_=None, sorts=None):
+    """데이터 소스(2025-09-03+ API의 데이터베이스 단위)의 모든 행(페이지)을
+    페이지네이션 처리하여 반환. (구 버전 API의 '데이터베이스 쿼리'에 해당)"""
     results = []
     payload = {}
     if filter_:
@@ -51,7 +52,7 @@ def query_database(database_id, filter_=None, sorts=None):
     while True:
         if cursor:
             payload["start_cursor"] = cursor
-        data = _request("POST", f"/databases/{database_id}/query", payload)
+        data = _request("POST", f"/data_sources/{data_source_id}/query", payload)
         results.extend(data.get("results", []))
         if data.get("has_more"):
             cursor = data.get("next_cursor")

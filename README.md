@@ -43,16 +43,23 @@ Notion 워크스페이스에 **"KFFF 웹사이트 콘텐츠"** 페이지가 있�
 
 ## 처음 설정하기
 
-### 1. Notion 연동 토큰 만들기
+### 1. Notion 개인 액세스 토큰(PAT) 만들기
 
 지금 Claude가 연결한 것은 대화용 연동이라, 사이트가 24시간 자동으로 Notion을 읽어오려면
-별도의 "통합(integration)" 토큰이 하나 더 필요합니다.
+별도의 토큰이 하나 더 필요합니다. (2026년 기준 Notion 개발자 설정 화면 UI)
 
-1. https://www.notion.so/profile/integrations 접속 (로그인: flagfootballkor@gmail.com)
-2. "새 통합 만들기" → 이름: `KFFF 웹사이트` → 워크스페이스 선택 → 제출
-3. 발급된 **"내부 통합 비밀 키"**(Internal Integration Secret, `ntn_...`로 시작)를 복사
-4. Notion에서 **"KFFF 웹사이트 콘텐츠"** 페이지를 열고 우측 상단 `···` → `연결 추가`
-   → 방금 만든 `KFFF 웹사이트` 통합을 추가 (하위 데이터베이스 7개에 자동으로 권한이 상속됩니다)
+1. https://www.notion.so/developers/tokens 접속 (로그인: flagfootballkor@gmail.com)
+   — Notion 안에서는 설정(⚙) → `개발자` → `개인 액세스 토�큰`
+2. **"New token"** 클릭
+3. 이름: `KFFF 웹사이트` 입력
+4. 기능(capabilities)에서 **"Notion API"** 만 체크 (Workers는 불필요)
+5. 워크스페이스 선택 창이 뜨면 "대한플래그풋볼연맹님의 워크스페이스" 선택
+6. 만료 기간은 원하는 대로 (예: 1년 — 만료되면 그때 다시 만들어서 교체하면 됩니다)
+7. **"Create token"** → 토큰 값 복사 (다시 볼 수 없으니 꼭 저장해두세요)
+
+PAT는 토큰을 만든 사람 본인의 권한을 그대로 사용하기 때문에, 예전 방식과 달리
+**페이지에 별도로 "연결 추가"를 할 필요가 없습니다.** 본인이 Notion에서 볼 수 있는
+내용이면 이 토큰으로도 그대로 읽어올 수 있습니다.
 
 ### 2. GitHub 저장소 만들기
 
