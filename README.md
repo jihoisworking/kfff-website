@@ -85,6 +85,11 @@ PAT는 토큰을 만든 사람 본인의 권한을 그대로 사용하기 때문
 HTTPS 인증서가 자동 발급됩니다. (`.github/workflows/deploy.yml` 이 빌드마다 `CNAME` 파일을
 자동으로 넣어주므로 매번 다시 설정할 필요는 없습니다.)
 
+**중요**: 커스텀 도메인 연결이 끝나면 `config.json` 의 `"base_url"` 값을
+`"/kfff-website"` 에서 **`""`(빈 문자열)로 바꾸고 다시 커밋**해야 합니다.
+(지금은 `https://jihoisworking.github.io/kfff-website/` 처럼 하위 경로로 서비스되기 때문에
+`/kfff-website` 를 붙여둔 상태이고, `kfff.org` 로 연결되면 루트 경로로 바뀌기 때문입니다.)
+
 ## 로컬에서 미리보기 (선택)
 
 Notion 토큰 없이도 샘플 데이터로 바로 빌드해볼 수 있습니다.
