@@ -1,0 +1,11 @@
+{
+  "notices_db": "42cba912bd1481bd95feef7843fef98e",
+  "news_db": "42cba912bd1481d0a0beee18582d33e0",
+  "gallery_db": "42cba912bd1481daa989f7f84c04480b",
+  "competitions_db": "42cba912bd1481b29163ed549cc7dd87",
+  "teams_db": "42cba912bd1481bfba62d08e70b6aebf",
+  "org_chart_db": "42cba912bd14819683ebd02a91d7fdbc",
+  "pages_db": "42cba912bd1481f594d6fd0fd0f0e0c5",
+  "base_url": "",
+  "page_size": 10
+}

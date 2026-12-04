@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}팀 | 대한플래그풋볼연맹{% endblock %}
+{% block body %}
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base_url }}/">홈</a> / 대회·팀 / 팀</div>
+    <h1>참가 팀</h1>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="wrap">
+    {% if items %}
+    <div class="org-grid" style="grid-template-columns: repeat(4, 1fr);">
+      {% for t in items %}
+      <div class="org-card">
+        <div class="name">{{ t.name }}</div>
+        <div class="role">{{ t.region }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">등록된 팀 정보가 없습니다.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

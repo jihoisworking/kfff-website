@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}대한플래그풋볼연맹{% endblock %}</title>
+<meta name="description" content="{% block description %}사단법인 대한플래그풋볼연맹(KFFF) 공식 홈페이지 — 대회 정보, 공지사항, 국가대표 소식{% endblock %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ base_url }}/static/css/site.css">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="{{ base_url }}/">
+      <img src="{{ base_url }}/static/img/logo.jpg" alt="KFFF 로고">
+      <span class="word">대한플래그풋볼연맹<small>Korea Flag Football Federation</small></span>
+    </a>
+    <nav class="main">
+      <div class="{{ 'current' if section == 'intro' }}">소개
+        <div class="sub">
+          <a href="{{ base_url }}/intro/greeting/">인사말</a>
+          <a href="{{ base_url }}/intro/org-chart/">조직도</a>
+          <a href="{{ base_url }}/intro/bylaws/">정관</a>
+        </div>
+      </div>
+      <div class="{{ 'current' if section == 'notices' }}"><a href="{{ base_url }}/notices/" class="{{ 'current' if section == 'notices' }}">공지사항</a></div>
+      <div class="{{ 'current' if section == 'competitions' }}">대회·팀
+        <div class="sub">
+          <a href="{{ base_url }}/competitions/">대회 정보</a>
+          <a href="{{ base_url }}/teams/">팀</a>
+        </div>
+      </div>
+      <div class="{{ 'current' if section == 'media' }}">미디어
+        <div class="sub">
+          <a href="{{ base_url }}/gallery/">갤러리</a>
+          <a href="{{ base_url }}/news/">뉴스</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">인스타그램</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener">유튜브</a>
+        </div>
+      </div>
+      <div class="{{ 'current' if section == 'resources' }}">자료실
+        <div class="sub">
+          <a href="{{ base_url }}/resources/rules/">경기 규정</a>
+          <a href="{{ base_url }}/resources/certificate/">증명서 발급</a>
+        </div>
+      </div>
+    </nav>
+    <a class="cta-small" href="{{ base_url }}/notices/">공지사항 바로가기</a>
+  </div>
+</header>
+
+{% block body %}{% endblock %}
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>사단법인 대한플래그풋볼연맹</h4>
+        <p style="color:rgba(255,255,255,0.7); font-size:0.88rem; max-width:40ch;">Korea Flag Football Federation<br>info@kfff.org · 사무국 010-2248-4842</p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="{{ base_url }}/notices/">공지사항</a></li>
+          <li><a href="{{ base_url }}/competitions/">대회 정보</a></li>
+          <li><a href="{{ base_url }}/resources/rules/">자료실</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>소개</h4>
+        <ul>
+          <li><a href="{{ base_url }}/intro/greeting/">인사말</a></li>
+          <li><a href="{{ base_url }}/intro/org-chart/">조직도</a></li>
+          <li><a href="{{ base_url }}/intro/bylaws/">정관</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; {{ year }} Korea Flag Football Federation</span>
+      <span>info@kfff.org</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}조직도 | 대한플래그풋볼연맹{% endblock %}
+{% block body %}
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base_url }}/">홈</a> / 소개 / 조직도</div>
+    <h1>조직도</h1>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="wrap">
+    {% for group in org_groups %}
+    <h2 style="font-family: var(--font-display); color: var(--navy); font-size: 1.3rem; margin: 1.6em 0 0.6em;">{{ group.title }}</h2>
+    <div class="org-grid">
+      {% for person in group.members %}
+      <div class="org-card">
+        <div class="role">{{ person.role }}</div>
+        <div class="name">{{ person.name }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

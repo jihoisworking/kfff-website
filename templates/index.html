@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}대한플래그풋볼연맹 | Korea Flag Football Federation{% endblock %}
+{% block body %}
+
+<section class="hero" style="padding:0;">
+  <div class="hero-photo" style="background-image:url('{{ base_url }}/static/img/hero-team.webp');">
+    <div class="wrap hero-content">
+      <span class="eyebrow">사단법인 · {{ founded_year }}년 창립</span>
+      <h1>태클 없이, 속도와 전략으로<br><em>승부하는 풋볼</em></h1>
+      <p class="lead">대한플래그풋볼연맹은 전국 대회 운영, 국가대표 선수단 육성, 경기 규정 관리를 통해 플래그풋볼의 저변을 넓혀갑니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ base_url }}/competitions/">대회 일정 보기</a>
+        <a class="btn btn-ghost" href="{{ base_url }}/intro/greeting/">연맹 소개</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stat-strip" style="padding:0;">
+  <div class="wrap stat-row">
+    <div class="stat"><b>{{ founded_year }}</b><span>연맹 창립</span></div>
+    <div class="stat"><b>{{ stats.annual_events }}</b><span>연간 정기 대회</span></div>
+    <div class="stat"><b>{{ stats.total_events }}</b><span>누적 개최 대회</span></div>
+  </div>
+</section>
+
+<div class="wrap notice-panel-wrap">
+  <div class="hero-panel">
+    {% for n in notices[:4] %}
+    <div class="notice-item">
+      <span class="tag {{ 'new' if n.tag == '모집' or n.tag == '선발' else '' }}">{{ n.tag }}</span>
+      <div>
+        <a class="t" href="{{ base_url }}/notices/{{ n.slug }}/">{{ n.title }}</a>
+        <div class="d">{{ n.date }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>미디어 · 뉴스</h2>
+        <div class="section-sub">대회 현장과 리그 소식을 가장 먼저 전해드립니다</div>
+      </div>
+      <a class="more" href="{{ base_url }}/news/">뉴스 전체보기</a>
+    </div>
+    <div class="grid-3">
+      {% for item in news[:3] %}
+      <a class="card card-link" href="{{ base_url }}/news/{{ item.slug }}/">
+        <div class="thumb" style="{% if item.image %}background-image:url('{{ item.image }}');{% endif %}">
+          <span class="badge">{{ item.badge }}</span>
+        </div>
+        <div class="body">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <div class="meta"><span>뉴스</span><span>{{ item.date }}</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="bg-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>갤러리</h2>
+        <div class="section-sub">대회와 행사의 생생한 순간들</div>
+      </div>
+      <a class="more" href="{{ base_url }}/gallery/">갤러리 전체보기</a>
+    </div>
+    <div class="gallery-grid">
+      {% for g in gallery[:4] %}
+      <div class="g" style="{% if g.image %}background-image:url('{{ g.image }}');{% endif %}">
+        <span class="g-label">{{ g.caption }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="wrap partner-row">
+    <span>서울특별시</span>
+    <span>국민권익위원회</span>
+    <span>NASSAU</span>
+    <span>AMERICAN FOOTBALL</span>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}대회 정보 | 대한플래그풋볼연맹{% endblock %}
+{% block body %}
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base_url }}/">홈</a> / 대회·팀 / 대회 정보</div>
+    <h1>대회 정보</h1>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="wrap">
+    {% if items %}
+    <div class="grid-3">
+      {% for c in items %}
+      <div class="card">
+        <div class="thumb" style="{% if c.image %}background-image:url('{{ c.image }}');{% endif %}">
+          <span class="badge">{{ c.status }}</span>
+        </div>
+        <div class="body">
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.summary }}</p>
+          <div class="meta"><span>{{ c.period }}</span><span>{{ c.location }}</span></div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">등록된 대회가 없습니다.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

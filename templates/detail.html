@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | 대한플래그풋볼연맹{% endblock %}
+{% block body %}
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base_url }}/">홈</a> / <a href="{{ base_url }}/{{ list_path }}/">{{ list_label }}</a></div>
+    <h1>{{ list_label }}</h1>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="wrap">
+    <div class="prose">
+      <div class="detail-head">
+        <span class="cat">{{ item.tag }}</span>
+        <h1>{{ item.title }}</h1>
+        <div class="meta"><span>{{ item.date }}</span>{% if item.author %}<span>{{ item.author }}</span>{% endif %}</div>
+      </div>
+      {% if item.image %}<img src="{{ item.image }}" alt="{{ item.title }}">{% endif %}
+      <div class="body-html">{{ item.body_html | safe }}</div>
+      <a class="back-link" href="{{ base_url }}/{{ list_path }}/">&larr; 목록으로</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

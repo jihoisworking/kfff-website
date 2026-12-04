@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}갤러리 | 대한플래그풋볼연맹{% endblock %}
+{% block body %}
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base_url }}/">홈</a> / 갤러리</div>
+    <h1>갤러리</h1>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="wrap">
+    {% if items %}
+    <div class="gallery-grid" style="grid-template-columns: repeat(4, 1fr);">
+      {% for g in items %}
+      <div class="g" style="{% if g.image %}background-image:url('{{ g.image }}');{% endif %}">
+        <span class="g-label">{{ g.caption }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">등록된 사진이 없습니다.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
