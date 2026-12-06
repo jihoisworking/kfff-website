@@ -136,6 +136,27 @@ ORG_CHART = [
     },
 ]
 
+HISTORY = [
+    {
+        "year": "2018",
+        "entries": [
+            {"month": "05", "content": "연맹 연혁 샘플 데이터입니다. 실제 데이터는 Notion 연동 시 표시됩니다."},
+        ],
+    },
+    {
+        "year": "2000",
+        "entries": [
+            {"month": "01", "content": "제1회 전국 종별 플래그풋볼 선수권대회 개최"},
+        ],
+    },
+    {
+        "year": "1999",
+        "entries": [
+            {"month": "09", "content": "미 NFL(프로미식축구협회)에서 Flag Football 보급을 위한 코치클리닉"},
+        ],
+    },
+]
+
 PAGES = {
     "greeting": {
         "title": "인사말",

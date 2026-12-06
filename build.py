@@ -123,6 +123,7 @@ def main():
     # 소개
     print("소개 페이지 빌드 중...")
     render("org_chart.html", "intro/org-chart/index.html", org_groups=cs.get_org_chart(), section="intro")
+    render("history.html", "intro/history/index.html", history_groups=cs.get_history(), section="intro")
     for slug, out in [("greeting", "intro/greeting/index.html"), ("bylaws", "intro/bylaws/index.html")]:
         page = cs.get_page(slug)
         if page:

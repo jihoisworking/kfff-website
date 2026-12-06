@@ -131,8 +131,18 @@ def get_gallery():
         props = r["properties"]
         if not nc.prop_checkbox(props.get("공개")):
             continue
-        images = nc.prop_files(props.get("사진"))
         caption = nc.prop_title(props.get("제목"))
+        images = nc.prop_files(props.get("사진"))
+        if not images:
+            # 사진 속성(파일 업로드) 대신 페이지 본문에 ![](url) 형태로
+            # 외부 이미지를 넣은 경우, 본문 블록에서 이미지 URL을 추출한다.
+            blocks = nc.get_page_blocks(r["id"])
+            images = [
+                (b["image"].get("file", {}).get("url")
+                 or b["image"].get("external", {}).get("url", ""))
+                for b in blocks if b.get("type") == "image"
+            ]
+            images = [u for u in images if u]
         for url in images or [""]:
             out.append({"caption": caption, "image": url})
     return out
@@ -194,6 +204,34 @@ def get_org_chart():
             "name": nc.prop_title(props.get("이름")),
         })
     return [{"title": g, "members": groups[g]} for g in order]
+
+
+def get_history():
+    """연혁: 연도별로 그룹핑된 (월, 내용) 목록을 반환."""
+    if not _use_notion("history_db"):
+        return sample.HISTORY
+    rows = nc.query_database(_db_id("history_db"))
+    entries = []
+    for r in rows:
+        props = r["properties"]
+        if not nc.prop_checkbox(props.get("공개")):
+            continue
+        entries.append({
+            "year": nc.prop_title(props.get("연도")),
+            "month": nc.prop_rich_text(props.get("월")),
+            "content": nc.prop_rich_text(props.get("내용")),
+        })
+    # 연도 내림차순, 같은 연도 내에서는 월 내림차순
+    entries.sort(key=lambda x: (x["year"], x["month"]), reverse=True)
+    groups = {}
+    order = []
+    for e in entries:
+        y = e["year"]
+        if y not in groups:
+            groups[y] = []
+            order.append(y)
+        groups[y].append({"month": e["month"], "content": e["content"]})
+    return [{"year": y, "entries": groups[y]} for y in order]
 
 
 def get_page(slug):

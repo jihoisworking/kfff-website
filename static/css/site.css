@@ -204,6 +204,17 @@ footer a { color: rgba(255,255,255,0.85); }
 .org-card .role { font-size: 0.78rem; color: var(--ink-dim); }
 .org-card .name { font-weight: 700; margin-top: 4px; }
 
+/* History / timeline */
+.history-timeline { border-left: 2px solid var(--line); padding-left: 24px; margin-left: 8px; }
+.history-year-block { margin-bottom: 36px; position: relative; }
+.history-year-block:last-child { margin-bottom: 0; }
+.history-year { font-family: var(--font-display); color: var(--navy); font-size: 1.4rem; margin-bottom: 14px; position: relative; }
+.history-year::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+.history-items { display: flex; flex-direction: column; gap: 10px; }
+.history-item { display: flex; gap: 14px; align-items: baseline; }
+.history-month { flex: 0 0 48px; font-weight: 700; color: var(--ink-dim); font-size: 0.85rem; }
+.history-content { color: var(--ink); line-height: 1.6; font-size: 0.95rem; }
+
 @media (max-width: 860px) {
   nav.main { display: none; }
   .grid-3 { grid-template-columns: 1fr; }

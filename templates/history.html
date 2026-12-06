@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}연혁 | 대한플래그풋볼연맹{% endblock %}
+{% block body %}
+
+<div class="page-banner">
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base_url }}/">홈</a> / 소개 / 연혁</div>
+    <h1>연혁</h1>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="wrap">
+    <div class="history-timeline">
+      {% for group in history_groups %}
+      <div class="history-year-block">
+        <div class="history-year">{{ group.year }}</div>
+        <div class="history-items">
+          {% for entry in group.entries %}
+          <div class="history-item">
+            {% if entry.month %}<div class="history-month">{{ entry.month }}월</div>{% endif %}
+            <div class="history-content">{{ entry.content }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
