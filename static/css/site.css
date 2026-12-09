@@ -98,7 +98,7 @@ nav.main > div:hover .sub { display: flex; }
 .stat b { font-family: var(--font-display); font-size: 1.6rem; display: block; color: #fff; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 0.8rem; color: rgba(255,255,255,0.72); }
 
-.notice-panel-wrap { margin-top: -64px; position: relative; z-index: 3; }
+.notice-panel-wrap { margin-top: -22px; position: relative; z-index: 3; }
 .hero-panel {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
