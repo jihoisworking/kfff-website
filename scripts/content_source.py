@@ -62,7 +62,7 @@ def get_notices():
             "author": nc.prop_rich_text(props.get("작성자")),
             "_page_id": r["id"],
         })
-    out.sort(key=lambda x: (not x["pinned"], x["date"]), reverse=False)
+    out.sort(key=lambda x: x["date"], reverse=True)
     out.sort(key=lambda x: x["pinned"], reverse=True)
     return out
 
@@ -125,7 +125,10 @@ def get_news_detail(slug):
 def get_gallery():
     if not _use_notion("gallery_db"):
         return sample.GALLERY
-    rows = nc.query_database(_db_id("gallery_db"))
+    rows = nc.query_database(
+        _db_id("gallery_db"),
+        sorts=[{"property": "날짜", "direction": "descending"}],
+    )
     out = []
     for r in rows:
         props = r["properties"]
@@ -151,7 +154,11 @@ def get_gallery():
 def get_competitions():
     if not _use_notion("competitions_db"):
         return sample.COMPETITIONS
-    rows = nc.query_database(_db_id("competitions_db"))
+    # 대회 데이터 소스에는 별도의 날짜 속성이 없어, 작성(생성) 시각 기준 최신순으로 정렬.
+    rows = nc.query_database(
+        _db_id("competitions_db"),
+        sorts=[{"timestamp": "created_time", "direction": "descending"}],
+    )
     out = []
     for r in rows:
         props = r["properties"]
@@ -172,7 +179,11 @@ def get_competitions():
 def get_teams():
     if not _use_notion("teams_db"):
         return sample.TEAMS
-    rows = nc.query_database(_db_id("teams_db"))
+    # 팀 데이터 소스에도 날짜 속성이 없어, 작성(생성) 시각 기준 최신순으로 정렬.
+    rows = nc.query_database(
+        _db_id("teams_db"),
+        sorts=[{"timestamp": "created_time", "direction": "descending"}],
+    )
     out = []
     for r in rows:
         props = r["properties"]
