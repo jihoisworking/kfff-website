@@ -73,12 +73,16 @@
       </div>
       <a class="more" href="{{ base_url }}/gallery/">갤러리 전체보기</a>
     </div>
-    <div class="gallery-grid">
-      {% for g in gallery[:4] %}
-      <div class="g" style="{% if g.image %}background-image:url('{{ g.image }}');{% endif %}">
-        <span class="g-label">{{ g.caption }}</span>
+    <div class="gallery-track">
+      <div class="gallery-slide">
+        {% for _ in range(2) %}
+        {% for g in gallery[:10] %}
+        <div class="g" style="{% if g.image %}background-image:url('{{ g.image }}');{% endif %}">
+          <span class="g-label">{{ g.caption }}</span>
+        </div>
+        {% endfor %}
+        {% endfor %}
       </div>
-      {% endfor %}
     </div>
   </div>
 </section>
