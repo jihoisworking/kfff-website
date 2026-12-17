@@ -110,19 +110,35 @@
       </div>
       <a class="more" href="{{ base_url }}/gallery/">갤러리 전체보기</a>
     </div>
-    <div class="gallery-track">
-      <div class="gallery-slide">
-        {% for _ in range(2) %}
-        {% for g in gallery[:10] %}
-        <div class="g" style="{% if g.image %}background-image:url('{{ g.image }}');{% endif %}">
-          <span class="g-label">{{ g.caption }}</span>
+    <div class="gallery-carousel">
+      <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="이전 사진">&#8249;</button>
+      <div class="gallery-track" id="gallery-track">
+        <div class="gallery-slide">
+          {% for g in gallery[:10] %}
+          <div class="g" style="{% if g.image %}background-image:url('{{ g.image }}');{% endif %}">
+            <span class="g-label">{{ g.caption }}</span>
+          </div>
+          {% endfor %}
         </div>
-        {% endfor %}
-        {% endfor %}
       </div>
+      <button type="button" class="gallery-nav next" id="gallery-next" aria-label="다음 사진">&#8250;</button>
     </div>
   </div>
 </section>
+<script>
+(function () {
+  var track = document.getElementById('gallery-track');
+  var prev = document.getElementById('gallery-prev');
+  var next = document.getElementById('gallery-next');
+  if (!track || !prev || !next) return;
+  function step() {
+    var card = track.querySelector('.g');
+    return card ? card.getBoundingClientRect().width + 14 : 244;
+  }
+  prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+})();
+</script>
 
 <section class="partners">
   <div class="wrap">
