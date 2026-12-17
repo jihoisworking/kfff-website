@@ -86,12 +86,16 @@
 <section class="partners">
   <div class="wrap">
     <div class="partner-label">파트너사</div>
+  </div>
+  <div class="partner-track">
     <div class="partner-row">
+      {% for _ in range(2) %}
       <img src="{{ base_url }}/static/img/partners/nasara.png" alt="NASARA" class="partner-logo">
       <img src="{{ base_url }}/static/img/partners/nassau.png" alt="Nassau" class="partner-logo">
       <img src="{{ base_url }}/static/img/partners/reclub.png" alt="Reclub" class="partner-logo">
       <img src="{{ base_url }}/static/img/partners/nasara-taping.png" alt="나사라테이핑" class="partner-logo">
       <img src="{{ base_url }}/static/img/partners/jcplus.png" alt="JCplus" class="partner-logo">
+      {% endfor %}
     </div>
   </div>
 </section>
