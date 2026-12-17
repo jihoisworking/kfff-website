@@ -38,6 +38,29 @@
   </div>
 </div>
 
+<section class="olympic-countdown">
+  <div class="wrap oc-inner">
+    <div class="oc-text">
+      <span class="oc-eyebrow">2028 LA OLYMPICS</span>
+      <h2>플래그풋볼, 올림픽 정식 종목으로 만난다</h2>
+      <p>2028 LA 올림픽에서 플래그풋볼이 처음으로 정식 종목으로 채택됩니다. 개막식까지 남은 시간을 함께 세어 보세요.</p>
+    </div>
+    <div class="oc-dday-wrap">
+      <div class="oc-dday" id="oc-dday">D-???</div>
+      <span class="oc-dday-label">개막식(2028.7.14)까지</span>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var target = new Date('2028-07-14T00:00:00+09:00').getTime();
+  var el = document.getElementById('oc-dday');
+  if (!el) return;
+  var diff = Math.ceil((target - Date.now()) / 86400000);
+  el.textContent = diff > 0 ? ('D-' + diff) : (diff === 0 ? 'D-DAY' : '개막');
+})();
+</script>
+
 <section>
   <div class="wrap">
     <div class="section-head">
