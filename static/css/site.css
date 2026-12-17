@@ -169,71 +169,27 @@ section { padding: 64px 0; }
   .gallery-slide .g { width: 180px; }
 }
 
-.olympic-countdown {
-  position: relative; overflow: hidden; color: #fff;
-  background: linear-gradient(120deg, var(--navy-deep) 0%, var(--navy) 45%, #4a1030 100%);
-  background-size: 220% 220%;
-  animation: oc-gradient-shift 10s ease-in-out infinite;
-}
-@keyframes oc-gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-.oc-fx {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 26px),
-    radial-gradient(circle at 85% 20%, rgba(200,16,46,0.55), transparent 55%),
-    radial-gradient(circle at 10% 90%, rgba(255,193,7,0.25), transparent 50%);
-}
-.oc-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 48px 20px 18px; flex-wrap: wrap; }
+.olympic-countdown { background: var(--navy-deep); color: #fff; }
+.oc-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 20px 26px; flex-wrap: wrap; }
 .oc-text { max-width: 560px; }
-@keyframes oc-shine { to { background-position: 200% center; } }
+.oc-text .eyebrow { margin-bottom: 14px; }
+.oc-text h2 { font-size: 1.65rem; margin: 0 0 10px; color: #fff; }
+.oc-text p { margin: 0; color: rgba(255,255,255,0.78); font-size: 0.92rem; line-height: 1.6; }
 
-.oc-badge { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
-.oc-badge-year, .oc-badge-city {
-  font-family: var(--font-display); line-height: 1; font-style: italic;
-  background: linear-gradient(100deg, #ffd24c 0%, #ff8a9b 35%, #ffd24c 70%, #ff8a9b 100%);
-  background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: oc-shine 4s linear infinite;
-  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.35));
-}
-.oc-badge-year { font-size: 3.4rem; letter-spacing: 0.01em; }
-.oc-badge-city { font-size: 3.4rem; }
-.oc-badge-sub {
-  font-weight: 800; font-size: 0.82rem; letter-spacing: 0.16em; color: rgba(255,255,255,0.78);
-  border-left: 2px solid rgba(255,255,255,0.35); padding-left: 12px; align-self: center;
-}
-.oc-text h2 { font-size: 1.65rem; margin: 0 0 10px; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.35); }
-.oc-text p { margin: 0; color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.6; }
-
-.oc-clock { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.oc-clock { display: flex; flex: 0 0 auto; }
 .oc-unit {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-width: 78px; padding: 12px 6px 10px; border-radius: 12px;
-  background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
-  border: 1px solid rgba(255,255,255,0.18);
-  box-shadow: 0 0 0 1px rgba(200,16,46,0.25) inset, 0 8px 24px rgba(0,0,0,0.3);
+  min-width: 82px; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,0.14);
 }
-.oc-num {
-  font-family: var(--font-display); font-size: 2.3rem; line-height: 1; color: #fff;
-  text-shadow: 0 0 10px rgba(255,80,110,0.85), 0 0 22px rgba(255,80,110,0.5);
-  animation: oc-glow-pulse 2s ease-in-out infinite;
-  font-variant-numeric: tabular-nums;
-}
-@keyframes oc-glow-pulse {
-  0%, 100% { text-shadow: 0 0 10px rgba(255,80,110,0.85), 0 0 22px rgba(255,80,110,0.5); }
-  50% { text-shadow: 0 0 16px rgba(255,210,76,0.9), 0 0 30px rgba(255,210,76,0.55); }
-}
-.oc-label { margin-top: 4px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; color: rgba(255,255,255,0.65); }
-.oc-sep { font-family: var(--font-display); font-size: 2rem; color: rgba(255,255,255,0.35); transform: translateY(-6px); }
-.oc-dday-label { position: relative; z-index: 1; display: block; text-align: center; padding-bottom: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+.oc-unit:last-child { border-right: none; }
+.oc-num { font-family: var(--font-display); font-size: 2.1rem; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.oc-label { margin-top: 5px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(255,255,255,0.6); }
+.oc-dday-label { display: block; text-align: center; padding-bottom: 22px; font-size: 0.8rem; color: rgba(255,255,255,0.6); }
 
 @media (max-width: 640px) {
   .oc-inner { flex-direction: column; text-align: center; }
-  .oc-unit { min-width: 62px; padding: 10px 4px 8px; }
-  .oc-num { font-size: 1.7rem; }
-  .oc-sep { font-size: 1.5rem; }
+  .oc-unit { min-width: 64px; padding: 8px 10px; }
+  .oc-num { font-size: 1.6rem; }
 }
 
 .partners { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
