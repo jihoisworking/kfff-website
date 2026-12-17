@@ -188,13 +188,22 @@ section { padding: 64px 0; }
 }
 .oc-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 48px 20px 18px; flex-wrap: wrap; }
 .oc-text { max-width: 560px; }
-.oc-eyebrow {
-  display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; margin-bottom: 12px;
-  background: linear-gradient(90deg, #ffd24c, #ff8a9b, #ffd24c);
-  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: oc-shine 3.5s linear infinite;
-}
 @keyframes oc-shine { to { background-position: 200% center; } }
+
+.oc-badge { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.oc-badge-year, .oc-badge-city {
+  font-family: var(--font-display); line-height: 1; font-style: italic;
+  background: linear-gradient(100deg, #ffd24c 0%, #ff8a9b 35%, #ffd24c 70%, #ff8a9b 100%);
+  background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: oc-shine 4s linear infinite;
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.35));
+}
+.oc-badge-year { font-size: 3.4rem; letter-spacing: 0.01em; }
+.oc-badge-city { font-size: 3.4rem; }
+.oc-badge-sub {
+  font-weight: 800; font-size: 0.82rem; letter-spacing: 0.16em; color: rgba(255,255,255,0.78);
+  border-left: 2px solid rgba(255,255,255,0.35); padding-left: 12px; align-self: center;
+}
 .oc-text h2 { font-size: 1.65rem; margin: 0 0 10px; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,0.35); }
 .oc-text p { margin: 0; color: rgba(255,255,255,0.8); font-size: 0.92rem; line-height: 1.6; }
 
