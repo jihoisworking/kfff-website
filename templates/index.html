@@ -38,6 +38,32 @@
   </div>
 </div>
 
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>미디어 · 뉴스</h2>
+        <div class="section-sub">대회 현장과 리그 소식을 가장 먼저 전해드립니다</div>
+      </div>
+      <a class="more" href="{{ base_url }}/news/">뉴스 전체보기</a>
+    </div>
+    <div class="grid-3">
+      {% for item in news[:3] %}
+      <a class="card card-link" href="{{ base_url }}/news/{{ item.slug }}/">
+        <div class="thumb" style="{% if item.image %}background-image:url('{{ item.image }}');{% endif %}">
+          <span class="badge">{{ item.badge }}</span>
+        </div>
+        <div class="body">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <div class="meta"><span>뉴스</span><span>{{ item.date }}</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="olympic-countdown">
   <div class="wrap oc-inner">
     <div class="oc-text">
@@ -74,32 +100,6 @@
   setInterval(tick, 1000);
 })();
 </script>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <h2>미디어 · 뉴스</h2>
-        <div class="section-sub">대회 현장과 리그 소식을 가장 먼저 전해드립니다</div>
-      </div>
-      <a class="more" href="{{ base_url }}/news/">뉴스 전체보기</a>
-    </div>
-    <div class="grid-3">
-      {% for item in news[:3] %}
-      <a class="card card-link" href="{{ base_url }}/news/{{ item.slug }}/">
-        <div class="thumb" style="{% if item.image %}background-image:url('{{ item.image }}');{% endif %}">
-          <span class="badge">{{ item.badge }}</span>
-        </div>
-        <div class="body">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.summary }}</p>
-          <div class="meta"><span>뉴스</span><span>{{ item.date }}</span></div>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
 
 <section class="bg-alt">
   <div class="wrap">
