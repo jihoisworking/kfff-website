@@ -172,8 +172,8 @@ def get_competitions():
             "location": nc.prop_rich_text(props.get("장소")),
             "summary": nc.prop_rich_text(props.get("설명")),
             "image": images[0] if images else "",
-            # "KFFF 주최" 또는 "국제·해외" — 값이 없으면 기존 데이터 호환을 위해 KFFF 주최로 간주.
-            "category": nc.prop_select(props.get("구분")) or "KFFF 주최",
+            # "KFFF 주최" / "국제·해외" 중 하나 이상 포함 가능 (동시 해당 가능) — 값이 없으면 기존 데이터 호환을 위해 KFFF 주최로 간주.
+            "category": nc.prop_multi_select(props.get("구분")) or ["KFFF 주최"],
         })
     return out
 

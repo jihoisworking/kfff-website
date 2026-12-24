@@ -101,6 +101,12 @@ def prop_select(prop):
     return prop["select"].get("name", "")
 
 
+def prop_multi_select(prop):
+    if not prop or prop.get("type") != "multi_select":
+        return []
+    return [o.get("name", "") for o in prop.get("multi_select", [])]
+
+
 def prop_checkbox(prop):
     if not prop or prop.get("type") != "checkbox":
         return False

@@ -117,7 +117,13 @@ def main():
 
     # 대회 / 팀
     print("대회·팀 빌드 중...")
-    render("competitions.html", "competitions/index.html", items=cs.get_competitions(), section="competitions")
+    comp_items = cs.get_competitions()
+    render(
+        "competitions.html", "competitions/index.html",
+        kfff_items=[c for c in comp_items if "KFFF 주최" in c.get("category", [])],
+        intl_items=[c for c in comp_items if "국제·해외" in c.get("category", [])],
+        section="competitions",
+    )
     render("teams.html", "teams/index.html", items=cs.get_teams(), section="competitions")
 
     # 소개

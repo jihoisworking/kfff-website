@@ -9,9 +9,6 @@
   </div>
 </div>
 
-{% set kfff_items = items | selectattr("category", "equalto", "KFFF 주최") | list %}
-{% set intl_items = items | rejectattr("category", "equalto", "KFFF 주최") | list %}
-
 <div class="content-area">
   <div class="wrap">
     <div class="comp-tabs" role="tablist">

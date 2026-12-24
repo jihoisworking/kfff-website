@@ -91,7 +91,7 @@ COMPETITIONS = [
         "location": "서울 일원",
         "summary": "연중 운영되는 정규 리그로, 등록팀을 대상으로 진행됩니다.",
         "image": "",
-        "category": "KFFF 주최",
+        "category": ["KFFF 주최"],
     },
     {
         "title": "왕중왕전",
@@ -100,7 +100,7 @@ COMPETITIONS = [
         "location": "서울 일원",
         "summary": "시즌 정규 리그 결과를 바탕으로 한 연말 결선 토너먼트입니다.",
         "image": "",
-        "category": "KFFF 주최",
+        "category": ["KFFF 주최"],
     },
     {
         "title": "낫소 플래그풋볼 챌린지",
@@ -109,7 +109,7 @@ COMPETITIONS = [
         "location": "서울 일원",
         "summary": "대학 및 클럽 팀이 참가한 친선 챌린지 대회입니다.",
         "image": "",
-        "category": "KFFF 주최",
+        "category": ["KFFF 주최"],
     },
     {
         "title": "IFAF 플래그풋볼 월드 챔피언십",
@@ -118,7 +118,16 @@ COMPETITIONS = [
         "location": "핀란드",
         "summary": "국가대표팀이 출전한 국제축구연맹(IFAF) 주관 세계 선수권 대회입니다.",
         "image": "",
-        "category": "국제·해외",
+        "category": ["국제·해외"],
+    },
+    {
+        "title": "낫소 플래그풋볼 챌린지 (국제 초청전)",
+        "status": "진행예정",
+        "period": "2026.09",
+        "location": "서울 일원",
+        "summary": "KFFF가 주최하면서 해외 초청팀도 함께 참가하는 국제 교류전입니다.",
+        "image": "",
+        "category": ["KFFF 주최", "국제·해외"],
     },
 ]
 
