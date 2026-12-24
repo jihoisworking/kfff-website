@@ -153,11 +153,12 @@ def get_gallery():
 
 def get_competitions():
     if not _use_notion("competitions_db"):
-        return sample.COMPETITIONS
-    # 대회 데이터 소스에는 별도의 날짜 속성이 없어, 작성(생성) 시각 기준 최신순으로 정렬.
+        # 샘플 데이터도 동일하게 "기간" 기준으로 정렬해 실제 동작과 맞춘다.
+        return sorted(sample.COMPETITIONS, key=lambda x: x.get("period") or "", reverse=True)
+    # "기간" 속성(텍스트, 예: 2026.03 - 2026.10)의 시작 연월 기준 최신순 정렬.
     rows = nc.query_database(
         _db_id("competitions_db"),
-        sorts=[{"timestamp": "created_time", "direction": "descending"}],
+        sorts=[{"property": "기간", "direction": "descending"}],
     )
     out = []
     for r in rows:
@@ -175,6 +176,8 @@ def get_competitions():
             # "KFFF 주최" / "국제·해외" 중 하나 이상 포함 가능 (동시 해당 가능) — 값이 없으면 기존 데이터 호환을 위해 KFFF 주최로 간주.
             "category": nc.prop_multi_select(props.get("구분")) or ["KFFF 주최"],
         })
+    # 노션 쪽 정렬이 적용되지 않는 경우를 대비한 보강 정렬(빈 값은 맨 뒤로).
+    out.sort(key=lambda x: x.get("period") or "", reverse=True)
     return out
 
 
