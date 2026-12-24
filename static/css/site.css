@@ -231,6 +231,15 @@ footer a { color: rgba(255,255,255,0.85); }
 .page-banner h1 { font-size: 1.8rem; margin: 0; color: #fff; }
 
 .content-area { padding: 48px 0 72px; }
+
+.comp-tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--line); margin-bottom: 28px; }
+.comp-tab {
+  padding: 12px 20px; font-size: 0.95rem; font-weight: 700; color: var(--ink-dim);
+  border: none; background: none; cursor: pointer; position: relative; top: 2px;
+  border-bottom: 2px solid transparent;
+}
+.comp-tab:hover { color: var(--navy); }
+.comp-tab.is-active { color: var(--navy); border-bottom-color: var(--red); }
 .prose { max-width: 780px; }
 .prose h2 { font-size: 1.3rem; color: var(--navy); margin: 1.8em 0 0.6em; }
 .prose h3 { font-size: 1.05rem; color: var(--navy); margin: 1.4em 0 0.5em; font-family: var(--font-body); font-weight: 700; }

@@ -9,27 +9,72 @@
   </div>
 </div>
 
+{% set kfff_items = items | selectattr("category", "equalto", "KFFF 주최") | list %}
+{% set intl_items = items | rejectattr("category", "equalto", "KFFF 주최") | list %}
+
 <div class="content-area">
   <div class="wrap">
-    {% if items %}
-    <div class="grid-3">
-      {% for c in items %}
-      <div class="card">
-        <div class="thumb" style="{% if c.image %}background-image:url('{{ c.image }}');{% endif %}">
-          <span class="badge">{{ c.status }}</span>
-        </div>
-        <div class="body">
-          <h3>{{ c.title }}</h3>
-          <p>{{ c.summary }}</p>
-          <div class="meta"><span>{{ c.period }}</span><span>{{ c.location }}</span></div>
-        </div>
-      </div>
-      {% endfor %}
+    <div class="comp-tabs" role="tablist">
+      <button type="button" class="comp-tab is-active" data-target="kfff" role="tab" aria-selected="true">KFFF 주최 대회</button>
+      <button type="button" class="comp-tab" data-target="intl" role="tab" aria-selected="false">국제·해외 대회</button>
     </div>
-    {% else %}
-    <div class="empty-state">등록된 대회가 없습니다.</div>
-    {% endif %}
+
+    <div class="comp-panel" data-panel="kfff">
+      {% if kfff_items %}
+      <div class="grid-3">
+        {% for c in kfff_items %}
+        <div class="card">
+          <div class="thumb" style="{% if c.image %}background-image:url('{{ c.image }}');{% endif %}">
+            <span class="badge">{{ c.status }}</span>
+          </div>
+          <div class="body">
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.summary }}</p>
+            <div class="meta"><span>{{ c.period }}</span><span>{{ c.location }}</span></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">등록된 대회가 없습니다.</div>
+      {% endif %}
+    </div>
+
+    <div class="comp-panel" data-panel="intl" hidden>
+      {% if intl_items %}
+      <div class="grid-3">
+        {% for c in intl_items %}
+        <div class="card">
+          <div class="thumb" style="{% if c.image %}background-image:url('{{ c.image }}');{% endif %}">
+            <span class="badge">{{ c.status }}</span>
+          </div>
+          <div class="body">
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.summary }}</p>
+            <div class="meta"><span>{{ c.period }}</span><span>{{ c.location }}</span></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">등록된 국제·해외 대회 정보가 없습니다.</div>
+      {% endif %}
+    </div>
   </div>
 </div>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.comp-tab');
+  var panels = document.querySelectorAll('.comp-panel');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
+      tab.classList.add('is-active'); tab.setAttribute('aria-selected', 'true');
+      var target = tab.getAttribute('data-target');
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== target; });
+    });
+  });
+})();
+</script>
 
 {% endblock %}
