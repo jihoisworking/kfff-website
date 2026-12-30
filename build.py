@@ -130,14 +130,10 @@ def main():
     print("소개 페이지 빌드 중...")
     render("org_chart.html", "intro/org-chart/index.html", org_groups=cs.get_org_chart(), section="intro")
     render("history.html", "intro/history/index.html", history_groups=cs.get_history(), section="intro")
-    for slug, out, tmpl in [
-        ("greeting", "intro/greeting/index.html", "greeting.html"),
-        ("sport-intro", "intro/sport-intro/index.html", "simple_page.html"),
-        ("bylaws", "intro/bylaws/index.html", "simple_page.html"),
-    ]:
+    for slug, out in [("greeting", "intro/greeting/index.html"), ("sport-intro", "intro/sport-intro/index.html"), ("bylaws", "intro/bylaws/index.html")]:
         page = cs.get_page(slug)
         if page:
-            render(tmpl, out, page_title=page["title"],
+            render("simple_page.html", out, page_title=page["title"],
                    crumb_label=page.get("crumb_label", "소개"),
                    body_html=page["body_html"].replace("{base_url}", BASE_URL), section="intro")
 
