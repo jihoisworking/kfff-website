@@ -1,7 +1,7 @@
 /*
   대한플래그풋볼연맹 (KFFF) 사이트 공통 스타일
   팔레트: 네이비 + 레드 + 블랙 + 화이트 (연맹 로고 톤에 맞춤)
-  디스플레이 폰트: Black Han Sans / 본문: Noto Sans KR
+  디스플레이 폰트: Pretendard (Variable) / 본문: Noto Sans KR
 */
 
 :root {
@@ -16,7 +16,7 @@
   --bg-alt: #f4f6fb;
   --surface: #ffffff;
   --radius: 14px;
-  --font-display: "Black Han Sans", "Noto Sans KR", sans-serif;
+  --font-display: "Pretendard Variable", "Pretendard", "Noto Sans KR", sans-serif;
   --font-body: "Noto Sans KR", -apple-system, sans-serif;
   color-scheme: light;
 }
@@ -32,7 +32,7 @@ body {
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; letter-spacing: 0.01em; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-wrap: balance; letter-spacing: -0.01em; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
 /* Header */
@@ -45,7 +45,7 @@ header.site {
 .nav-row { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .brand img { height: 42px; width: auto; flex: none; }
-.brand .word { font-family: var(--font-display); font-size: 1.05rem; color: var(--navy); line-height: 1.1; }
+.brand .word { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--navy); line-height: 1.1; }
 .brand .word small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.68rem; color: var(--ink-dim); letter-spacing: 0.03em; }
 nav.main { display: flex; gap: 28px; font-size: 0.95rem; color: var(--ink); }
 nav.main > div { position: relative; padding: 8px 0; cursor: default; font-weight: 500; }
@@ -95,7 +95,7 @@ nav.main > div:hover .sub { display: flex; }
 .stat-row { display: flex; gap: 0; }
 .stat-row .stat { flex: 1; text-align: center; padding: 22px 12px; border-right: 1px solid rgba(255,255,255,0.14); }
 .stat-row .stat:last-child { border-right: none; }
-.stat b { font-family: var(--font-display); font-size: 1.6rem; display: block; color: #fff; font-variant-numeric: tabular-nums; }
+.stat b { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; display: block; color: #fff; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 0.8rem; color: rgba(255,255,255,0.72); }
 
 .notice-panel-wrap { margin-top: -22px; position: relative; z-index: 3; }
@@ -190,7 +190,7 @@ section { padding: 64px 0; }
   min-width: 82px; padding: 10px 16px; border-right: 1px solid rgba(255,255,255,0.14);
 }
 .oc-unit:last-child { border-right: none; }
-.oc-num { font-family: var(--font-display); font-size: 2.1rem; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.oc-num { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
 .oc-label { margin-top: 5px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: rgba(255,255,255,0.6); }
 .oc-dday-label { display: block; text-align: center; padding-bottom: 22px; font-size: 0.8rem; color: rgba(255,255,255,0.6); }
 
@@ -283,7 +283,7 @@ footer a { color: rgba(255,255,255,0.85); }
 .history-timeline { border-left: 2px solid var(--line); padding-left: 24px; margin-left: 8px; }
 .history-year-block { margin-bottom: 36px; position: relative; }
 .history-year-block:last-child { margin-bottom: 0; }
-.history-year { font-family: var(--font-display); color: var(--navy); font-size: 1.4rem; margin-bottom: 14px; position: relative; }
+.history-year { font-family: var(--font-display); font-weight: 800; color: var(--navy); font-size: 1.4rem; margin-bottom: 14px; position: relative; }
 .history-year::before { content: ""; position: absolute; left: -29px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
 .history-items { display: flex; flex-direction: column; gap: 10px; }
 .history-item { display: flex; gap: 14px; align-items: baseline; }
