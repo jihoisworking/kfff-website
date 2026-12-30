@@ -15,6 +15,7 @@ import shutil
 import sys
 import datetime
 import math
+from concurrent.futures import ThreadPoolExecutor
 
 HERE_EARLY = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE_EARLY, "scripts"))
@@ -94,10 +95,13 @@ def main():
            notices=notices, news=news, gallery=gallery, section="home")
 
     # 공지사항
+    # 본문(블록) 조회는 글 개수만큼 Notion API 호출이 필요해 빌드 시간의 대부분을
+    # 차지하므로, 이미 가진 목록(notices/news)에 병렬로 본문만 채워 넣는다.
     print("공지사항 빌드 중...")
     build_paginated_list(notices, "notices", "공지사항", "notices")
-    for n in notices:
-        detail = cs.get_notice_detail(n["slug"])
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        notice_details = list(pool.map(lambda n: cs.fill_detail_body(n, cs.sample.NOTICES), notices))
+    for n, detail in zip(notices, notice_details):
         if detail:
             render("detail.html", f"notices/{n['slug']}/index.html",
                    item=detail, list_path="notices", list_label="공지사항", section="notices")
@@ -105,8 +109,9 @@ def main():
     # 뉴스
     print("뉴스 빌드 중...")
     build_paginated_list(news, "news", "뉴스", "media")
-    for n in news:
-        detail = cs.get_news_detail(n["slug"])
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        news_details = list(pool.map(lambda n: cs.fill_detail_body(n, cs.sample.NEWS), news))
+    for n, detail in zip(news, news_details):
         if detail:
             render("detail.html", f"news/{n['slug']}/index.html",
                    item=detail, list_path="news", list_label="뉴스", section="media")

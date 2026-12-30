@@ -24,19 +24,26 @@ def is_configured():
     return bool(NOTION_TOKEN)
 
 
-def _request(method, path, payload=None):
+def _request(method, path, payload=None, _retries=4):
     url = f"{API_BASE}{path}"
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     req = urllib.request.Request(url, data=data, method=method)
     req.add_header("Authorization", f"Bearer {NOTION_TOKEN}")
     req.add_header("Notion-Version", NOTION_VERSION)
     req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Notion API 오류 {e.code}: {body}") from e
+    for attempt in range(_retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            # 429(rate limit)/5xx는 병렬 호출 시 흔히 발생 — 재시도로 흡수.
+            if e.code == 429 or e.code >= 500:
+                if attempt < _retries:
+                    wait = float(e.headers.get("Retry-After", 0)) if e.headers else 0
+                    time.sleep(max(wait, 0.5 * (attempt + 1)))
+                    continue
+            body = e.read().decode("utf-8", errors="replace")
+            raise RuntimeError(f"Notion API 오류 {e.code}: {body}") from e
 
 
 def query_database(data_source_id, filter_=None, sorts=None):

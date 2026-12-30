@@ -91,20 +91,28 @@ def get_notices():
     return out
 
 
+def fill_detail_body(item, sample_list):
+    """목록 조회에서 이미 얻은 항목(item)에 본문(body_html)만 채워 넣는다.
+    get_notice_detail/get_news_detail 처럼 슬러그로 전체 목록을 다시 조회하면
+    공지/뉴스 개수만큼 Notion 데이터베이스를 반복 재조회하게 되어(빌드가
+    매우 느려짐) 이미 가진 item을 그대로 재사용한다. 네트워크 호출(블록
+    조회)만 하므로 스레드풀 등 병렬 호출에 사용하기 적합하다."""
+    if not item:
+        return item
+    if "_page_id" in item:
+        blocks = nc.get_page_blocks(item["_page_id"])
+        item["body_html"] = nc.blocks_to_html(blocks)
+    else:
+        full = next((n for n in sample_list if n["slug"] == item["slug"]), None)
+        if full:
+            item["body_html"] = full["body_html"]
+    return item
+
+
 def get_notice_detail(slug):
     items = get_notices()
     match = next((i for i in items if i["slug"] == slug), None)
-    if not match:
-        return None
-    if "_page_id" in match:
-        blocks = nc.get_page_blocks(match["_page_id"])
-        match["body_html"] = nc.blocks_to_html(blocks)
-    else:
-        # sample data already has body_html
-        full = next((n for n in sample.NOTICES if n["slug"] == slug), None)
-        if full:
-            match["body_html"] = full["body_html"]
-    return match
+    return fill_detail_body(match, sample.NOTICES)
 
 
 def get_news():
@@ -134,16 +142,7 @@ def get_news():
 def get_news_detail(slug):
     items = get_news()
     match = next((i for i in items if i["slug"] == slug), None)
-    if not match:
-        return None
-    if "_page_id" in match:
-        blocks = nc.get_page_blocks(match["_page_id"])
-        match["body_html"] = nc.blocks_to_html(blocks)
-    else:
-        full = next((n for n in sample.NEWS if n["slug"] == slug), None)
-        if full:
-            match["body_html"] = full["body_html"]
-    return match
+    return fill_detail_body(match, sample.NEWS)
 
 
 def get_gallery():
