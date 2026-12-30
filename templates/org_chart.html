@@ -11,17 +11,9 @@
 
 <div class="content-area">
   <div class="wrap">
-    {% for group in org_groups %}
-    <h2 style="font-family: var(--font-display); color: var(--navy); font-size: 1.3rem; margin: 1.6em 0 0.6em;">{{ group.title }}</h2>
-    <div class="org-grid">
-      {% for person in group.members %}
-      <div class="org-card">
-        <div class="role">{{ person.role }}</div>
-        <div class="name">{{ person.name }}</div>
-      </div>
-      {% endfor %}
+    <div class="org-chart-image">
+      <img src="{{ base_url }}/static/img/org/org-chart.jpg" alt="대한플래그풋볼연맹 조직도">
     </div>
-    {% endfor %}
   </div>
 </div>
 
