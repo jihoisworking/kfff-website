@@ -125,6 +125,7 @@ def main():
     comp_items = cs.get_competitions()
     render(
         "competitions.html", "competitions/index.html",
+        all_items=comp_items,
         kfff_items=[c for c in comp_items if "KFFF 주최" in c.get("category", [])],
         intl_items=[c for c in comp_items if "국제·해외" in c.get("category", [])],
         section="competitions",
