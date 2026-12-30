@@ -119,6 +119,28 @@ def prop_date(prop):
     return prop["date"].get("start", "")
 
 
+def _fmt_ymd(value):
+    # "2024-10-06" / "2024-10-06T10:00:00.000+09:00" -> "2024.10.06"
+    if not value:
+        return ""
+    date_part = value.split("T")[0]
+    return date_part.replace("-", ".")
+
+
+def prop_date_range(prop):
+    """날짜(date) 속성을 표시용 문자열로 변환. 예: '2024.10.06' 또는 '2026.10.31 - 2026.11.01'."""
+    if not prop or prop.get("type") != "date" or not prop.get("date"):
+        return ""
+    d = prop["date"]
+    start = _fmt_ymd(d.get("start", ""))
+    end = _fmt_ymd(d.get("end") or "")
+    if not start:
+        return ""
+    if end and end != start:
+        return f"{start} - {end}"
+    return start
+
+
 def prop_files(prop):
     if not prop or prop.get("type") != "files":
         return []
@@ -129,6 +151,23 @@ def prop_files(prop):
         elif f.get("type") == "external":
             urls.append(f["external"]["url"])
     return urls
+
+
+def download_file(url, dest_path, timeout=20):
+    """원격 파일을 dest_path에 저장. 노션의 '파일' 속성 URL은 서명된 임시 링크라
+    약 1시간 후 만료되므로, 빌드 시점에 즉시 다운로드해 정적 파일로 영구 보관하기 위함.
+    성공하면 True, 실패하면 False."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = resp.read()
+        os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+        with open(dest_path, "wb") as f:
+            f.write(data)
+        return True
+    except Exception as e:  # noqa: BLE001 - 빌드가 이미지 하나 때문에 실패하면 안 됨
+        print(f"  (경고) 이미지 다운로드 실패, 원본 링크로 대체: {url[:90]}... ({e})")
+        return False
 
 
 def prop_number(prop):

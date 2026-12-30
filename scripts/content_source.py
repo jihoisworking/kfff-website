@@ -5,14 +5,17 @@ config.json 에 지정된 Notion 데이터베이스가 있고 NOTION_TOKEN 이 �
 (즉, 일부만 Notion으로 전환해도 나머지는 샘플로 정상 빌드됩니다.)
 """
 
+import hashlib
 import json
 import os
+from urllib.parse import urlparse
 
 import notion_client as nc
 import sample_data as sample
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE_ROOT = os.path.dirname(HERE)
+IMAGE_CACHE_DIR = os.path.join(SITE_ROOT, "dist", "static", "img", "notion-cache")
 
 
 def load_config():
@@ -33,6 +36,27 @@ def _db_id(key):
 
 def _use_notion(key):
     return nc.is_configured() and bool(_db_id(key))
+
+
+def _cache_remote_image(url):
+    """노션 '파일' 속성의 서명된 임시 URL(약 1시간 후 만료)을 빌드 시점에 다운로드해
+    dist/ 안의 영구 정적 파일로 바꿔치기한다. 그대로 두면 사이트가 재빌드된 지
+    1시간만 지나도 사진이 깨져 보이는 문제가 생긴다. 다운로드에 실패하면(네트워크
+    차단 등) 완전히 깨지는 것보다는 낫도록 원본 URL을 그대로 반환한다."""
+    if not url:
+        return url
+    parsed = urlparse(url)
+    ext = os.path.splitext(parsed.path)[1].lower()
+    if ext not in (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"):
+        ext = ".jpg"
+    # 서명/만료 파라미터가 담긴 쿼리스트링은 제외하고 경로만으로 안정적인 캐시 키 생성.
+    digest = hashlib.sha1(parsed.path.encode("utf-8")).hexdigest()[:20]
+    filename = f"{digest}{ext}"
+    dest_path = os.path.join(IMAGE_CACHE_DIR, filename)
+    if nc.download_file(url, dest_path):
+        base = CONFIG.get("base_url", "").rstrip("/")
+        return f"{base}/static/img/notion-cache/{filename}"
+    return url
 
 
 def get_founded_year():
@@ -100,7 +124,7 @@ def get_news():
             "title": title,
             "summary": nc.prop_rich_text(props.get("요약")),
             "date": nc.prop_date(props.get("날짜")),
-            "image": images[0] if images else "",
+            "image": _cache_remote_image(images[0]) if images else "",
             "_page_id": r["id"],
         })
     out.sort(key=lambda x: x["date"], reverse=True)
@@ -147,7 +171,7 @@ def get_gallery():
             ]
             images = [u for u in images if u]
         for url in images or [""]:
-            out.append({"caption": caption, "image": url})
+            out.append({"caption": caption, "image": _cache_remote_image(url)})
     return out
 
 
@@ -155,7 +179,7 @@ def get_competitions():
     if not _use_notion("competitions_db"):
         # 샘플 데이터도 동일하게 "기간" 기준으로 정렬해 실제 동작과 맞춘다.
         return sorted(sample.COMPETITIONS, key=lambda x: x.get("period") or "", reverse=True)
-    # "기간" 속성(텍스트, 예: 2026.03 - 2026.10)의 시작 연월 기준 최신순 정렬.
+    # "기간"은 노션 날짜(date) 속성 — 시작일 기준 최신순 정렬.
     rows = nc.query_database(
         _db_id("competitions_db"),
         sorts=[{"property": "기간", "direction": "descending"}],
@@ -169,15 +193,18 @@ def get_competitions():
         out.append({
             "title": nc.prop_title(props.get("대회명")),
             "status": nc.prop_select(props.get("상태")),
-            "period": nc.prop_rich_text(props.get("기간")),
+            "period": nc.prop_date_range(props.get("기간")),
+            "_period_sort": nc.prop_date(props.get("기간")),
             "location": nc.prop_rich_text(props.get("장소")),
             "summary": nc.prop_rich_text(props.get("설명")),
-            "image": images[0] if images else "",
+            "image": _cache_remote_image(images[0]) if images else "",
             # "KFFF 주최" / "국제·해외" 중 하나 이상 포함 가능 (동시 해당 가능) — 값이 없으면 기존 데이터 호환을 위해 KFFF 주최로 간주.
             "category": nc.prop_multi_select(props.get("구분")) or ["KFFF 주최"],
         })
     # 노션 쪽 정렬이 적용되지 않는 경우를 대비한 보강 정렬(빈 값은 맨 뒤로).
-    out.sort(key=lambda x: x.get("period") or "", reverse=True)
+    out.sort(key=lambda x: x.get("_period_sort") or "", reverse=True)
+    for item in out:
+        item.pop("_period_sort", None)
     return out
 
 
