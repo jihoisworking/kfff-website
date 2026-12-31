@@ -36,8 +36,8 @@
       <h2>{{ founded_year }}년부터,<br>한국 플래그풋볼과 함께</h2>
       <dl class="legacy-stats">
         <div><dt>연맹 창립</dt><dd>{{ founded_year }}</dd></div>
-        <div><dt>누적 개최 대회</dt><dd>{{ stats.total_events }}<i>+</i></dd></div>
-        <div><dt>누적 참가 선수</dt><dd>{{ stats.total_players }}<i>+</i></dd></div>
+        <div><dt>누적 개최 대회</dt><dd><span data-count>{{ stats.total_events }}</span><i>+</i></dd></div>
+        <div><dt>누적 참가 선수</dt><dd><span data-count>{{ stats.total_players }}</span><i>+</i></dd></div>
       </dl>
     </div>
     <div class="legacy-line">
@@ -48,6 +48,39 @@
     </div>
   </div>
 </section>
+
+<script>
+/* 숫자가 화면에 들어오면 0부터 올라간다. 스크립트가 없거나 '동작 줄이기' 설정이면 최종 숫자를 그대로 보여준다. */
+(function () {
+  var els = document.querySelectorAll('.legacy-stats [data-count]');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function run(el) {
+    var final = el.dataset.final, end = parseInt(final.replace(/,/g, ''), 10), t0 = null, dur = 1800;
+    requestAnimationFrame(function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = p < 1 ? v.toLocaleString('ko-KR') : final;
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { io.unobserve(e.target); run(e.target); }
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) {
+    var final = el.textContent.trim();
+    if (!/^[\d,]+$/.test(final)) return;
+    el.dataset.final = final;
+    /* 투명한 최종 숫자가 자리를 잡아 두어 올라가는 동안 옆 글자가 밀리지 않는다 */
+    var box = document.createElement('span');
+    box.className = 'count-box'; box.dataset.final = final;
+    el.parentNode.insertBefore(box, el); box.appendChild(el);
+    el.textContent = '0';
+    io.observe(el);
+  });
+})();
+</script>
 
 <section class="comp-banner">
   <div class="comp-banner-photo"><img src="{{ base_url }}/static/img/comp-banner.webp" alt="플래그풋볼 경기 장면" loading="lazy"></div>

@@ -116,6 +116,10 @@ section { padding: 64px 0; }
 .legacy-stats > div { display: flex; flex-direction: column-reverse; gap: 10px; }
 .legacy-stats dt { font-size: 0.88rem; font-weight: 600; color: var(--ink-dim); }
 .legacy-stats dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 3.2rem; line-height: 1; letter-spacing: -0.04em; color: var(--navy); white-space: nowrap; }
+.legacy-stats dd { font-variant-numeric: tabular-nums; }
+.count-box { display: inline-grid; justify-items: end; }
+.count-box > *, .count-box::after { grid-area: 1 / 1; }
+.count-box::after { content: attr(data-final); visibility: hidden; }
 .legacy-stats i { font-style: normal; color: var(--red); }
 .legacy-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .legacy-line figure { margin: 0; }
