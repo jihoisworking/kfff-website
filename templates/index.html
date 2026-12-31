@@ -16,14 +16,6 @@
   </div>
 </section>
 
-<section class="stat-strip" style="padding:0;">
-  <div class="wrap stat-row">
-    <div class="stat"><b>{{ founded_year }}</b><span>연맹 창립</span></div>
-    <div class="stat"><b>{{ stats.annual_events }}</b><span>연간 정기 대회</span></div>
-    <div class="stat"><b>{{ stats.total_events }}</b><span>누적 개최 대회</span></div>
-  </div>
-</section>
-
 <div class="wrap notice-panel-wrap">
   <div class="hero-panel">
     {% for n in notices[:4] %}
@@ -37,6 +29,17 @@
     {% endfor %}
   </div>
 </div>
+
+<section class="comp-banner">
+  <div class="comp-banner-photo"><img src="{{ base_url }}/static/img/comp-banner.webp" alt="플래그풋볼 경기 장면" loading="lazy"></div>
+  <div class="comp-banner-mark" aria-hidden="true">FLAG FOOTBALL</div>
+  <div class="wrap comp-banner-content">
+    <span class="comp-banner-tag">KFFF / INTERNATIONAL</span>
+    <h2>다음 <span class="hl">주인공</span>은<br>당신입니다</h2>
+    <p>태클 없이, 속도와 전략으로 승부하는 플래그풋볼. 국내 정규 리그부터 국제 초청전까지, 지금 대회 현장에 함께하세요.</p>
+    <a class="comp-banner-btn" href="{{ base_url }}/competitions/">대회 일정 보기 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
