@@ -14,6 +14,7 @@ import os
 import shutil
 import sys
 import datetime
+import hashlib
 import math
 from concurrent.futures import ThreadPoolExecutor
 
@@ -36,7 +37,12 @@ env = Environment(
     autoescape=select_autoescape(["html"]),
 )
 
+# CSS가 바뀌면 주소도 바뀌게 해서, 방문자가 캐시된 이전 디자인을 보지 않도록 한다.
+with open(os.path.join(STATIC_DIR, "css", "site.css"), "rb") as _f:
+    CSS_VERSION = hashlib.sha1(_f.read()).hexdigest()[:8]
+
 COMMON_CTX = {
+    "css_version": CSS_VERSION,
     "base_url": BASE_URL,
     "year": datetime.date.today().year,
     "section": None,
