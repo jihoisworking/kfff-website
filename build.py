@@ -97,7 +97,7 @@ def main():
     news = cs.get_news()
     gallery = cs.get_gallery()
     render("index.html", "index.html",
-           founded_year=cs.get_founded_year(),
+           founded_year=cs.get_founded_year(), stats=cs.get_stats(),
            notices=notices, news=news, gallery=gallery, section="home")
 
     # 공지사항
