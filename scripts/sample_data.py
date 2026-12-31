@@ -7,7 +7,7 @@ FOUNDED_YEAR = 1999
 
 # 홈 화면 "1999년부터, 한국 플래그풋볼과 함께" 영역의 숫자.
 # total_players는 추정 연인원: 2024~26년 연 780~930명, 1999~2023년은 그 1/3로 계산해 낮게 잡은 값.
-STATS = {"total_events": "26", "total_players": "8,000"}
+STATS = {"total_events": "45", "total_players": "8,000"}
 
 NOTICES = [
     {
