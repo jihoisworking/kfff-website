@@ -200,11 +200,21 @@ def get_competitions():
             # "KFFF 주최" / "국제·해외" 중 하나 이상 포함 가능 (동시 해당 가능) — 값이 없으면 기존 데이터 호환을 위해 KFFF 주최로 간주.
             "category": nc.prop_multi_select(props.get("구분")) or ["KFFF 주최"],
         })
-    # 노션 쪽 정렬이 적용되지 않는 경우를 대비한 보강 정렬(빈 값은 맨 뒤로).
-    out.sort(key=lambda x: x.get("_period_sort") or "", reverse=True)
-    for item in out:
+    return _order_competitions(out)
+
+
+def _order_competitions(items):
+    """시작일 최신순. 날짜가 없는 대회는 '종료'가 아니면 맨 위에 '일정 미정'으로, 종료면 맨 뒤로."""
+    def undecided(x):
+        return not x.get("_period_sort") and x.get("status") != "종료"
+
+    items.sort(key=lambda x: (undecided(x), x.get("_period_sort") or ""), reverse=True)
+    for item in items:
+        if undecided(item):
+            item["period"] = "일정 미정"
+    for item in items:
         item.pop("_period_sort", None)
-    return out
+    return items
 
 
 def get_teams():
